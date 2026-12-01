@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PULP - Juice &amp; Fizz Bar</title>
+<meta name="description" content="Cold-pressed juices and sparkling soft drinks, poured loud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Manrope:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="loader" id="loader">
+  <div class="loader-cup"><div class="loader-fill" id="loaderFill"></div></div>
+  <div class="loader-count"><span id="loaderNum">0</span>%</div>
+</div>
+
+<div class="cursor" id="cursor"></div>
+
+<header class="nav" id="nav">
+  <a class="logo" href="#hero">PULP<i></i></a>
+  <nav class="nav-links" id="navLinks">
+    <a href="#flavors">Flavors</a>
+    <a href="#menu">Menu</a>
+    <a href="#process">Process</a>
+    <a href="#visit">Visit</a>
+  </nav>
+  <button class="cart-btn" id="cartBtn" type="button" aria-label="Open order">Order <b id="cartCount">0</b></button>
+  <button class="burger" id="burger" type="button" aria-label="Menu"><span></span><span></span></button>
+</header>
+
+<canvas id="gl"></canvas>
+
+<main>
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-word" aria-hidden="true"><span>P</span><span>U</span><span>L</span><span>P</span></div>
+  <img class="fl f1" data-depth="0.05" src="img/orange-cut.png" alt="">
+  <img class="fl f2" data-depth="0.09" src="img/wedge-cut.png" alt="">
+  <img class="fl f3" data-depth="0.04" src="img/blueberry-cut.png" alt="">
+  <img class="fl f4" data-depth="0.07" src="img/wedge-cut.png" alt="">
+  <div class="hero-copy">
+    <p class="kicker">Juice &amp; fizz bar</p>
+    <h1>Cold-pressed.<br>Poured <em>loud.</em></h1>
+  </div>
+  <div class="hero-cta">
+    <a class="btn" href="#menu" data-cursor="grow">Order a cup</a>
+    <a class="btn ghost" href="#flavors" data-cursor="grow">Meet the flavors</a>
+  </div>
+  <div class="scroll-hint"><span></span>Scroll</div>
+</section>
+
+<!-- FLAVOR STORY -->
+<section class="story" id="flavors">
+  <div class="story-pin">
+    <div class="story-words" aria-hidden="true">
+      <span class="sw on">ORANGE</span>
+      <span class="sw">STRAWBERRY</span>
+      <span class="sw">POMEGRANATE</span>
+      <span class="sw">BLUEBERRY</span>
+    </div>
+
+    <div class="story-photos" aria-hidden="true">
+      <figure class="sp on"><img src="img/orange-juice.jpg" alt="Orange juice with fresh oranges"></figure>
+      <figure class="sp"><img src="img/strawberry-dark.jpg" alt="A strawberry flying through a splash of water"></figure>
+      <figure class="sp"><img src="img/pomegranate.jpg" alt="Pomegranate juice with ice and seeds"></figure>
+      <figure class="sp"><img src="img/blueberry-cut.png" alt="A carton of blueberries" class="cut"></figure>
+    </div>
+
+    <div class="story-text">
+      <div class="st on">
+        <span class="num">01 / 04</span>
+        <h2>Sunrise Orange</h2>
+        <p>Whole oranges, pressed to order. Nothing added, nothing hidden, bright enough to wake the street.</p>
+        <b class="price">65 EGP</b>
+      </div>
+      <div class="st">
+        <span class="num">02 / 04</span>
+        <h2>Strawberry Splash</h2>
+        <p>Ripe strawberries and cold water, blended until it tastes like the first bite of summer.</p>
+        <b class="price">70 EGP</b>
+      </div>
+      <div class="st">
+        <span class="num">03 / 04</span>
+        <h2>Pomegranate Noir</h2>
+        <p>Deep, tart and dark red. Served over ice with a few seeds left in on purpose.</p>
+        <b class="price">80 EGP</b>
+      </div>
+      <div class="st">
+        <span class="num">04 / 04</span>
+        <h2>Blueberry Storm</h2>
+        <p>Blueberries crushed with a little lemon and a lot of ice. Cold enough to hurt in a good way.</p>
+        <b class="price">85 EGP</b>
+      </div>
+    </div>
+
+    <div class="story-dots" id="storyDots"><i class="on"></i><i></i><i></i><i></i></div>
+    <button class="btn story-add" id="storyAdd" type="button" data-cursor="grow">Add to order</button>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<section class="marquee" aria-hidden="true">
+  <div class="marquee-track">
+    <span>Cold-pressed</span><i></i><span>Real fruit</span><i></i><span>Ice cold fizz</span><i></i><span>Made to order</span><i></i>
+    <span>Cold-pressed</span><i></i><span>Real fruit</span><i></i><span>Ice cold fizz</span><i></i><span>Made to order</span><i></i>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-head">
+    <h2 class="split">The<br>Menu</h2>
+    <div class="tabs" id="tabs">
+      <button type="button" class="on" data-f="all">All</button>
+      <button type="button" data-f="juice">Juices</button>
+      <button type="button" data-f="fizz">Fizz &amp; soft</button>
+    </div>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <h2 class="split">Three steps.<br>No shortcuts.</h2>
+  <div class="steps">
+    <article class="step"><span>01</span><h3>Pick the fruit</h3><p>We choose fruit by weight and smell, not by the box it came in.</p></article>
+    <article class="step"><span>02</span><h3>Press it cold</h3><p>Slow pressing keeps the colour bright and the taste clean.</p></article>
+    <article class="step"><span>03</span><h3>Pour it loud</h3><p>Over ice, in the cup, in your hand within minutes.</p></article>
+  </div>
+</section>
+
+<!-- STATEMENT -->
+<section class="statement">
+  <p id="statement">A juice bar should taste like fruit, look like a poster, and cost less than a bad day.</p>
+  <img class="fl s1" data-depth="0.1" src="img/orange-cut.png" alt="">
+  <img class="fl s2" data-depth="0.06" src="img/blueberry-cut.png" alt="">
+</section>
+
+<!-- VISIT -->
+<section class="visit" id="visit">
+  <h2 class="split">Come<br>thirsty.</h2>
+  <div class="visit-grid">
+    <div><h4>Find us</h4><p>Your street, your city.<br>Address goes here.</p></div>
+    <div><h4>Open</h4><p>Every day<br>10:00 to 23:00</p></div>
+    <div><h4>Order</h4><p>Build your order above and send it to us on WhatsApp.</p></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="foot-word" aria-hidden="true">PULP</div>
+  <div class="foot-row">
+    <p>Designed and built by <b>Zaynab Abu Twyla</b></p>
+    <a href="https://www.linkedin.com/in/zaynab-aboutwylah-b71a79314" target="_blank" rel="noopener">LinkedIn</a>
+  </div>
+  <details class="credits">
+    <summary>Photo credits</summary>
+    <ul>
+      <li>Orange juice: Scott Bauer, USDA (public domain), via Wikimedia Commons</li>
+      <li>Strawberry splash: Theo Crazzolara (CC BY 2.0), via Wikimedia Commons</li>
+      <li>Strawberry in water: atlantis0815 (CC0), via Wikimedia Commons</li>
+      <li>Pomegranate drink: Tapas Kumar Halder (CC BY-SA 4.0), via Wikimedia Commons</li>
+      <li>Watermelon juice: Susan Slater (CC BY-SA 4.0), via Wikimedia Commons</li>
+      <li>Basil lemonade: Dana Robinson (CC BY-SA 2.0), via Wikimedia Commons</li>
+      <li>Blueberries: Evan-Amos (CC0), via Wikimedia Commons</li>
+      <li>Orange and wedge: Neutrality (public domain), via Wikimedia Commons</li>
+    </ul>
+  </details>
+</footer>
+
+<!-- CART -->
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer-head"><h3>Your order</h3><button type="button" id="drawerClose" aria-label="Close">&times;</button></div>
+  <ul class="lines" id="lines"></ul>
+  <p class="empty" id="empty">Nothing yet. Pick something cold.</p>
+  <div class="drawer-foot">
+    <div class="total"><span>Total</span><b id="total">0 EGP</b></div>
+    <button class="btn wa" id="sendWa" type="button">Send order on WhatsApp</button>
+  </div>
+</aside>
+<div class="scrim" id="scrim"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
